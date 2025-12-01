@@ -1,0 +1,323 @@
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// YourContract
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+import yourContractJson from "../../hardhat/deployments/localhost/YourContract.json";
+
+export const deployedContracts = {
+  localhost: {
+    YourContract: {
+      address: yourContractJson.address,
+      abi: yourContractJson.abi,
+    },
+  },
+};
+
+export const yourContractAbi = [
+  { type: 'constructor', inputs: [], stateMutability: 'nonpayable' },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'account',
+        internalType: 'address',
+        type: 'address',
+        indexed: true,
+      },
+      { name: 'allowed', internalType: 'bool', type: 'bool', indexed: false },
+    ],
+    name: 'AdminSet',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'bookId',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: true,
+      },
+      { name: 'isbn', internalType: 'string', type: 'string', indexed: false },
+      { name: 'title', internalType: 'string', type: 'string', indexed: false },
+    ],
+    name: 'BookAdded',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'bookId',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: true,
+      },
+      {
+        name: 'staffId',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: true,
+      },
+    ],
+    name: 'BookCheckedOut',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'bookId',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: true,
+      },
+      {
+        name: 'location',
+        internalType: 'struct YourContract.Location',
+        type: 'tuple',
+        components: [
+          { name: 'building', internalType: 'uint16', type: 'uint16' },
+          { name: 'floor', internalType: 'uint8', type: 'uint8' },
+          { name: 'hall', internalType: 'string', type: 'string' },
+          { name: 'shelf', internalType: 'uint16', type: 'uint16' },
+          { name: 'row', internalType: 'uint16', type: 'uint16' },
+          { name: 'pos', internalType: 'uint16', type: 'uint16' },
+        ],
+        indexed: false,
+      },
+    ],
+    name: 'BookLocationUpdated',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'bookId',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: true,
+      },
+      {
+        name: 'staffId',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: true,
+      },
+    ],
+    name: 'BookReturned',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'staffId',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: true,
+      },
+      { name: 'badge', internalType: 'uint32', type: 'uint32', indexed: false },
+      { name: 'name', internalType: 'string', type: 'string', indexed: false },
+    ],
+    name: 'StaffRegistered',
+  },
+  {
+    type: 'function',
+    inputs: [
+      { name: 'isbn', internalType: 'string', type: 'string' },
+      { name: 'title', internalType: 'string', type: 'string' },
+      { name: 'author', internalType: 'string', type: 'string' },
+      { name: 'building', internalType: 'uint16', type: 'uint16' },
+      { name: 'floor', internalType: 'uint8', type: 'uint8' },
+      { name: 'hall', internalType: 'string', type: 'string' },
+      { name: 'shelf', internalType: 'uint16', type: 'uint16' },
+      { name: 'row', internalType: 'uint16', type: 'uint16' },
+      { name: 'pos', internalType: 'uint16', type: 'uint16' },
+    ],
+    name: 'addBook',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: '', internalType: 'address', type: 'address' }],
+    name: 'admins',
+    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    name: 'books',
+    outputs: [
+      { name: 'id', internalType: 'uint256', type: 'uint256' },
+      { name: 'isbn', internalType: 'string', type: 'string' },
+      { name: 'title', internalType: 'string', type: 'string' },
+      { name: 'author', internalType: 'string', type: 'string' },
+      {
+        name: 'location',
+        internalType: 'struct YourContract.Location',
+        type: 'tuple',
+        components: [
+          { name: 'building', internalType: 'uint16', type: 'uint16' },
+          { name: 'floor', internalType: 'uint8', type: 'uint8' },
+          { name: 'hall', internalType: 'string', type: 'string' },
+          { name: 'shelf', internalType: 'uint16', type: 'uint16' },
+          { name: 'row', internalType: 'uint16', type: 'uint16' },
+          { name: 'pos', internalType: 'uint16', type: 'uint16' },
+        ],
+      },
+      { name: 'exists', internalType: 'bool', type: 'bool' },
+      { name: 'checkedOut', internalType: 'bool', type: 'bool' },
+      { name: 'checkedOutByStaffId', internalType: 'uint256', type: 'uint256' },
+    ],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [
+      { name: 'bookId', internalType: 'uint256', type: 'uint256' },
+      { name: 'staffId', internalType: 'uint256', type: 'uint256' },
+    ],
+    name: 'checkoutBook',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'staffId', internalType: 'uint256', type: 'uint256' }],
+    name: 'deactivateStaff',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'isbn', internalType: 'string', type: 'string' }],
+    name: 'findBooksByISBN',
+    outputs: [{ name: '', internalType: 'uint256[]', type: 'uint256[]' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'badge', internalType: 'uint32', type: 'uint32' }],
+    name: 'findStaffByBadge',
+    outputs: [
+      { name: 'staffId', internalType: 'uint256', type: 'uint256' },
+      { name: 'account', internalType: 'address', type: 'address' },
+      { name: 'name', internalType: 'string', type: 'string' },
+      { name: 'idDoc', internalType: 'string', type: 'string' },
+      { name: 'active', internalType: 'bool', type: 'bool' },
+    ],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'bookId', internalType: 'uint256', type: 'uint256' }],
+    name: 'getBook',
+    outputs: [
+      { name: 'id', internalType: 'uint256', type: 'uint256' },
+      { name: 'isbn', internalType: 'string', type: 'string' },
+      { name: 'title', internalType: 'string', type: 'string' },
+      { name: 'author', internalType: 'string', type: 'string' },
+      { name: 'building', internalType: 'uint16', type: 'uint16' },
+      { name: 'floor', internalType: 'uint8', type: 'uint8' },
+      { name: 'hall', internalType: 'string', type: 'string' },
+      { name: 'shelf', internalType: 'uint16', type: 'uint16' },
+      { name: 'row', internalType: 'uint16', type: 'uint16' },
+      { name: 'pos', internalType: 'uint16', type: 'uint16' },
+      { name: 'checkedOut', internalType: 'bool', type: 'bool' },
+      { name: 'checkedOutByStaffId', internalType: 'uint256', type: 'uint256' },
+    ],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'nextBookId',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'nextStaffId',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'owner',
+    outputs: [{ name: '', internalType: 'address', type: 'address' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [
+      { name: 'badge', internalType: 'uint32', type: 'uint32' },
+      { name: 'account', internalType: 'address', type: 'address' },
+      { name: 'name', internalType: 'string', type: 'string' },
+      { name: 'idDoc', internalType: 'string', type: 'string' },
+    ],
+    name: 'registerStaff',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'bookId', internalType: 'uint256', type: 'uint256' }],
+    name: 'returnBook',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [
+      { name: 'account', internalType: 'address', type: 'address' },
+      { name: 'allowed', internalType: 'bool', type: 'bool' },
+    ],
+    name: 'setAdmin',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    name: 'staffById',
+    outputs: [
+      { name: 'staffId', internalType: 'uint256', type: 'uint256' },
+      { name: 'badge', internalType: 'uint32', type: 'uint32' },
+      { name: 'account', internalType: 'address', type: 'address' },
+      { name: 'name', internalType: 'string', type: 'string' },
+      { name: 'idDoc', internalType: 'string', type: 'string' },
+      { name: 'active', internalType: 'bool', type: 'bool' },
+      { name: 'exists', internalType: 'bool', type: 'bool' },
+    ],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: '', internalType: 'uint32', type: 'uint32' }],
+    name: 'staffIdByBadge',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [
+      { name: 'bookId', internalType: 'uint256', type: 'uint256' },
+      { name: 'building', internalType: 'uint16', type: 'uint16' },
+      { name: 'floor', internalType: 'uint8', type: 'uint8' },
+      { name: 'hall', internalType: 'string', type: 'string' },
+      { name: 'shelf', internalType: 'uint16', type: 'uint16' },
+      { name: 'row', internalType: 'uint16', type: 'uint16' },
+      { name: 'pos', internalType: 'uint16', type: 'uint16' },
+    ],
+    name: 'updateBookLocation',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+] as const
